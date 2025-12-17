@@ -1,9 +1,22 @@
-sap.ui.define(["./BaseController", "sap/m/MessageBox"], function (BaseController, MessageBox) {
+sap.ui.define(["./BaseController"], function (BaseController) {
 	"use strict";
 
 	return BaseController.extend("myapp.controller.Main", {
-		sayHello: function () {
-			MessageBox.show("Hello World!");
-		}
+		onBindObject() {
+			this.byId("page").bindObject({
+				model: "catalogModel",
+				path: "/Orders(1)",
+			})
+			this.byId("bindButton").setVisible(false);
+			this.byId("loadMoreContentButton").setVisible(true);
+		},
+
+		async onLoadMoreContent() {
+			const moreContent = await this.loadFragment({
+				name: "myapp.view.PageContent",
+			});
+			this.byId("page").addContent(moreContent);
+			this.byId("loadMoreContentButton").setVisible(false);
+		},
 	});
 });

@@ -23,3 +23,14 @@ server:
           - "test/"
     - name: ui5-middleware-livereload
       afterMiddleware: compression
+    - name: sap-fe-mockserver
+      mountPath: /odata
+      afterMiddleware: compression
+      configuration:
+        annotations:
+          - localPath: './webapp/localService/metadata.xml'
+            urlPath: '/'
+        services:
+          - urlPath: '/'
+            metadataPath: './webapp/localService/metadata.xml'
+            mockdataPath: './webapp/localService/data'

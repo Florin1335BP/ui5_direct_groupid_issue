@@ -1,0 +1,12 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <VBox>
+        <Text text="{catalogModel>CustomerID}" />
+        <Text text="{catalogModel>EmployeeID}" />
+        <Text text="{catalogModel>Customer/CompanyName}" />
+        <Text text="{catalogModel>Customer/Address}" />
+        <Text text="{catalogModel>Customer/ContactTitle}" />
+    </VBox>
+</core:FragmentDefinition>
