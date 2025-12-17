@@ -1,0 +1,19 @@
+{
+  "generator-ui5-app": {
+    "namespace": "myapp",
+    "framework": "SAPUI5",
+    "frameworkVersion": "1.120.30",
+    "author": "Florin",
+    "initrepo": true,
+    "appId": "myapp",
+    "appURI": "myapp",
+    "cdnDomain": "ui5.sap.com",
+    "defaultTheme": "sap_horizon",
+    "qunitCoverageFile": "qunit-coverage-istanbul.js",
+    "gte1_98_0": true,
+    "gte1_104_0": true,
+    "gte1_120_0": true,
+    "lt1_124_0": true,
+    "setupCompleted": true
+  }
+}
