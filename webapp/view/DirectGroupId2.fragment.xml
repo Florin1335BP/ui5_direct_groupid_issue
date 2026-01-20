@@ -1,12 +1,18 @@
 <core:FragmentDefinition
     xmlns="sap.m"
     xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
 >
-    <VBox>
+    <form:SimpleForm>
+        <Label text="CustomerID" />
         <Text text="{catalogModel>CustomerID}" />
+        <Label text="EmployeeID" />
         <Text text="{catalogModel>EmployeeID}" />
+        <Label text="Customer/CompanyName" />
         <Text text="{catalogModel>Customer/CompanyName}" />
+        <Label text="Customer/Address" />
         <Text text="{catalogModel>Customer/Address}" />
+        <Label text="Customer/ContactTitle" />
         <Text text="{catalogModel>Customer/ContactTitle}" />
-    </VBox>
+    </form:SimpleForm>
 </core:FragmentDefinition>

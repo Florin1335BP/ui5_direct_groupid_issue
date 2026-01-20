@@ -4,6 +4,8 @@
     xmlns="sap.m"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
     core:require="{
 		formatter: 'myapp/model/formatter'
 	}"
@@ -12,22 +14,23 @@
         title="{i18n>appTitle}"
         id="page"
     >
-        <content>
-			<Button
-                id="bindButton"
-                text="Bind object"
-                press=".onBindObject"
-            />
-            <Text text="{catalogModel>OrderID}" />
-			<Text text="{catalogModel>ShipVia}" />
-			<Text text="{catalogModel>Customer/CustomerID}" />
-			<Text text="{catalogModel>Customer/Region}" />
-            <Button
-				visible="false"
-                id="loadMoreContentButton"
-                text="Load more page content"
-                press=".onLoadMoreContent"
-            />
-        </content>
+        <l:Splitter orientation="Horizontal">
+            <VBox id="directVBox" width="50%">
+                <Title text="SubmitMode.Direct"/>
+                <core:Fragment
+                    fragmentName="myapp.view.DirectGroupId1"
+                    type="XML"
+                    id="direct"
+                />
+            </VBox>
+            <VBox id="batchVBox" width="50%">
+                <Title text="SubmitMode.Auto"/>
+                <core:Fragment
+                    fragmentName="myapp.view.Batch1"
+                    type="XML"
+                    id="batch"
+                />
+            </VBox>
+        </l:Splitter>
     </Page>
 </mvc:View>

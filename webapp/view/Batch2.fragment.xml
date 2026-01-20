@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+>
+    <form:SimpleForm>
+        <Label text="CustomerID" />
+        <Text text="{batchModel>CustomerID}" />
+        <Label text="EmployeeID" />
+        <Text text="{batchModel>EmployeeID}" />
+        <Label text="Customer/CompanyName" />
+        <Text text="{batchModel>Customer/CompanyName}" />
+        <Label text="Customer/Address" />
+        <Text text="{batchModel>Customer/Address}" />
+        <Label text="Customer/ContactTitle" />
+        <Text text="{batchModel>Customer/ContactTitle}" />
+    </form:SimpleForm>
+</core:FragmentDefinition>

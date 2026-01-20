@@ -1,22 +1,41 @@
-sap.ui.define(["./BaseController"], function (BaseController) {
-	"use strict";
+sap.ui.define(
+	["./BaseController", "sap/ui/core/Fragment"],
+	function (BaseController, Fragment) {
+		"use strict";
 
-	return BaseController.extend("myapp.controller.Main", {
-		onBindObject() {
-			this.byId("page").bindObject({
-				model: "catalogModel",
-				path: "/Orders(1)",
-			})
-			this.byId("bindButton").setVisible(false);
-			this.byId("loadMoreContentButton").setVisible(true);
-		},
+		return BaseController.extend("myapp.controller.Main", {
+			onBindObject(_, batch) {
+				const vboxId = batch ? "batchVBox" : "directVBox";
+				const model = batch ? "batchModel" : "catalogModel";
+				const fragmentId = batch ? "batch" : "direct";
 
-		async onLoadMoreContent() {
-			const moreContent = await this.loadFragment({
-				name: "myapp.view.PageContent",
-			});
-			this.byId("page").addContent(moreContent);
-			this.byId("loadMoreContentButton").setVisible(false);
-		},
-	});
-});
+				this.byId(vboxId).bindObject({
+					model,
+					path: "/Orders(1)",
+				});
+				this.byId(Fragment.createId(fragmentId, "bindButton")).setVisible(
+					false,
+				);
+				this.byId(
+					Fragment.createId(fragmentId, "loadMoreContentButton"),
+				).setVisible(true);
+			},
+
+			async onLoadMoreContent(_, batch) {
+				const vboxId = batch ? "batchVBox" : "directVBox";
+				const fragmentId = batch ? "batch" : "direct";
+				const fragmentName = batch
+					? "myapp.view.Batch2"
+					: "myapp.view.DirectGroupId2";
+
+				const moreContent = await this.loadFragment({
+					name: fragmentName,
+				});
+				this.byId(vboxId).addItem(moreContent);
+				this.byId(
+					Fragment.createId(fragmentId, "loadMoreContentButton"),
+				).setVisible(false);
+			},
+		});
+	},
+);

@@ -75,6 +75,15 @@
                     "groupId": "$direct",
                     "autoExpandSelect": true
                 }
+            },
+			"batchModel": {
+                "dataSource": "Northwind",
+                "settings": {
+                    "synchronizationMode": "None",
+                    "operationMode": "Server",
+                    "groupId": "$auto",
+                    "autoExpandSelect": true
+                }
             }
 		},
 

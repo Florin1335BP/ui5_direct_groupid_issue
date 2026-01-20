@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Button
+        id="bindButton"
+        text="Bind object"
+        press=".onBindObject"
+    />
+    <form:SimpleForm>
+        <Label text="OrderID" />
+        <Text text="{catalogModel>OrderID}" />
+        <Label text="ShipVia" />
+        <Text text="{catalogModel>ShipVia}" />
+        <Label text="Customer/CustomerID" />
+        <Text text="{catalogModel>Customer/CustomerID}" />
+        <Label text="Customer/Region" />
+        <Text text="{catalogModel>Customer/Region}" />
+    </form:SimpleForm>
+    <Button
+        visible="false"
+        id="loadMoreContentButton"
+        text="Load more page content"
+        press=".onLoadMoreContent"
+    />
+</core:FragmentDefinition>

@@ -1,0 +1,27 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Button
+        id="bindButton"
+        text="Bind object"
+        press=".onBindObject($event, true)"
+    />
+    <form:SimpleForm>
+        <Label text="OrderID" />
+        <Text text="{batchModel>OrderID}" />
+        <Label text="ShipVia" />
+        <Text text="{batchModel>ShipVia}" />
+        <Label text="Customer/CustomerID" />
+        <Text text="{batchModel>Customer/CustomerID}" />
+        <Label text="Customer/Region" />
+        <Text text="{batchModel>Customer/Region}" />
+    </form:SimpleForm>
+    <Button
+        visible="false"
+        id="loadMoreContentButton"
+        text="Load more page content"
+        press=".onLoadMoreContent($event, true)"
+    />
+</core:FragmentDefinition>
