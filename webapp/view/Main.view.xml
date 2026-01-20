@@ -15,20 +15,20 @@
         id="page"
     >
         <l:Splitter orientation="Horizontal">
-            <VBox id="directVBox" width="50%">
-                <Title text="SubmitMode.Direct"/>
-                <core:Fragment
-                    fragmentName="myapp.view.DirectGroupId1"
-                    type="XML"
-                    id="direct"
-                />
-            </VBox>
-            <VBox id="batchVBox" width="50%">
-                <Title text="SubmitMode.Auto"/>
+            <VBox id="batchVBox">
+                <Title text="SubmitMode.Auto" />
                 <core:Fragment
                     fragmentName="myapp.view.Batch1"
                     type="XML"
                     id="batch"
+                />
+            </VBox>
+            <VBox id="directVBox">
+                <Title text="SubmitMode.Direct" />
+                <core:Fragment
+                    fragmentName="myapp.view.DirectGroupId1"
+                    type="XML"
+                    id="direct"
                 />
             </VBox>
         </l:Splitter>
